@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اینفوگرافیک نسبت‌های مالی (Financial Ratios)</title>
+    
+    <!-- Fonts: Vazirmatn for Persian -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* Custom Font Application */
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f3f4f6; /* gray-100 */
+            color: #1f2937; /* gray-800 */
+        }
+
+        /* Chart Container Rules - Strict Adherence to Prompt */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Constraint */
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px; /* Base height */
+            max-height: 400px;
+        }
+
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        
+        /* Utility for vibrant accents */
+        .gradient-text {
+            background: linear-gradient(to left, #4f46e5, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+    
+    <!-- 
+    Analysis of Source Material:
+    Subject: Financial Ratios (Liquidity, Profitability, Solvency, Activity).
+    Narrative: Explain the concept -> Show short-term health -> Show profit power -> Show long-term stability -> Show operational efficiency -> Summary comparison.
+    
+    Visualization Plan:
+    1. Liquidity: Grouped Bar Chart (Chart.js) - Goal: Compare. Justification: Best for side-by-side metric comparison.
+    2. Profitability: Line Chart (Chart.js) - Goal: Change. Justification: Best for showing trends over time.
+    3. Solvency: Doughnut Chart (Chart.js) - Goal: Inform/Composition. Justification: Visualizes the whole pie of capital structure.
+    4. Activity: Horizontal Bar Chart (Chart.js) - Goal: Organize/Rank. Justification: Good for time-based comparisons (days).
+    5. Overview: Radar Chart (Chart.js) - Goal: Relationships. Justification: Excellent for multi-variable scoring vs industry.
+    
+    Color Palette: Vibrant FinTech (Indigo, Emerald, Cyan, Amber).
+    No SVG used. No Mermaid used.
+    -->
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Hero Section -->
+    <header class="w-full bg-white shadow-md p-6 mb-8 border-b-4 border-indigo-600">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 leading-tight gradient-text">
+                نقشه راه نسبت‌های مالی
+            </h1>
+            <p class="text-xl text-gray-600 font-medium max-w-3xl mx-auto">
+                ابزارهای حیاتی برای سنجش سلامت کسب‌وکارهـا: از نقدینگی تا سودآوری
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 pb-12 grid grid-cols-1 md:grid-cols-12 gap-8">
+
+        <!-- Introduction Card -->
+        <div class="md:col-span-12 bg-white rounded-2xl shadow-lg p-8 border-r-8 border-indigo-500">
+            <h2 class="text-2xl font-bold text-indigo-800 mb-4">چرا نسبت‌های مالی مهم هستند؟</h2>
+            <p class="text-lg leading-relaxed text-gray-600">
+                نسبت‌های مالی مانند علائم حیاتی برای یک پزشک هستند. آن‌ها اعداد خام صورت‌های مالی را به اطلاعات معنادار تبدیل می‌کنند تا سرمایه‌گذاران و مدیران بتوانند <span class="font-bold text-indigo-600">نقاط قوت</span> و <span class="font-bold text-red-500">ضعف</span> یک شرکت را شناسایی کنند. در این اینفوگرافیک، ۴ دسته اصلی این نسبت‌ها را بررسی می‌کنیم.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-4 justify-center text-3xl">
+                <span title="سودآوری">💰</span>
+                <span title="رشد">📈</span>
+                <span title="تعادل">⚖️</span>
+                <span title="زمان">⏱️</span>
+            </div>
+        </div>
+
+        <!-- Section 1: Liquidity Ratios -->
+        <div class="md:col-span-12 lg:col-span-6 bg-white rounded-2xl shadow-lg p-6">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl ml-4">💧</div>
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800">۱. نسبت‌های نقدینگی (Liquidity)</h3>
+                    <p class="text-sm text-gray-500">آیا شرکت می‌تواند بدهی‌های کوتاه‌مدت را پرداخت کند؟</p>
+                </div>
+            </div>
+            
+            <p class="mb-6 text-gray-600 leading-7 text-sm">
+                این نسبت‌ها توانایی شرکت در پرداخت تعهدات فوری را می‌سنجند.
+                <br>• <strong>نسبت جاری (Current):</strong> دارایی جاری ÷ بدهی جاری. (استاندارد: بالای ۱.۵)
+                <br>• <strong>نسبت آنی (Quick):</strong> (دارایی جاری - موجودی) ÷ بدهی جاری. (سخت‌گیرانه‌تر)
+            </p>
+
+            <div class="chart-container">
+                <canvas id="liquidityChart"></canvas>
+            </div>
+            <p class="mt-4 text-xs text-center text-gray-400">مقایسه: شرکت سالم در برابر شرکت پرریسک</p>
+        </div>
+
+        <!-- Section 2: Profitability Ratios -->
+        <div class="md:col-span-12 lg:col-span-6 bg-white rounded-2xl shadow-lg p-6">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-2xl ml-4">🚀</div>
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800">۲. نسبت‌های سودآوری (Profitability)</h3>
+                    <p class="text-sm text-gray-500">شرکت چقدر در تولید سود کارآمد است؟</p>
+                </div>
+            </div>
+            
+            <p class="mb-6 text-gray-600 leading-7 text-sm">
+                سودآوری نهایی‌ترین معیار موفقیت است.
+                <br>• <strong>حاشیه سود خالص:</strong> چه درصدی از فروش به سود تبدیل می‌شود؟
+                <br>• <strong>ROE (بازده حقوق صاحبان سهام):</strong> سود خالص ÷ حقوق صاحبان سهام.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="profitChart"></canvas>
+            </div>
+            <p class="mt-4 text-xs text-center text-gray-400">روند ۵ ساله: رشد پایدار سودآوری</p>
+        </div>
+
+        <!-- Section 3: Solvency Ratios -->
+        <div class="md:col-span-12 lg:col-span-4 bg-white rounded-2xl shadow-lg p-6">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-600 text-2xl ml-4">🏦</div>
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800">۳. نسبت‌های اهرمی (Solvency)</h3>
+                    <p class="text-xs text-gray-500">ریسک بلندمدت و ساختار سرمایه</p>
+                </div>
+            </div>
+            <p class="mb-4 text-gray-600 text-sm">
+                این نسبت نشان می‌دهد چه مقدار از دارایی‌ها توسط بدهی تامین شده است. بدهی زیاد ریسک ورشکستگی را افزایش می‌دهد.
+            </p>
+            <div class="chart-container" style="height: 250px;">
+                <canvas id="solvencyChart"></canvas>
+            </div>
+            <div class="mt-4 bg-gray-50 p-3 rounded text-xs text-gray-500 text-center">
+                ساختار ایده‌آل: تعادل بین بدهی (ارزان‌تر) و سهام (امن‌تر).
+            </div>
+        </div>
+
+        <!-- Section 4: Activity Ratios -->
+        <div class="md:col-span-12 lg:col-span-8 bg-white rounded-2xl shadow-lg p-6">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 text-2xl ml-4">⚙️</div>
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800">۴. نسبت‌های فعالیت (Activity)</h3>
+                    <p class="text-xs text-gray-500">کارایی در استفاده از دارایی‌ها</p>
+                </div>
+            </div>
+            <p class="mb-4 text-gray-600 text-sm">
+                این نسبت‌ها سرعت تبدیل دارایی‌ها به پول نقد را می‌سنجند. "گردش موجودی کالا" نشان می‌دهد چند روز طول می‌کشد تا کالای انبار فروخته شود. عدد کمتر معمولاً بهتر است.
+            </p>
+            <div class="chart-container">
+                <canvas id="activityChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Section 5: The Big Picture (Radar) -->
+        <div class="md:col-span-12 bg-gradient-to-br from-gray-900 to-indigo-900 rounded-2xl shadow-lg p-8 text-white">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-4 text-emerald-400">نمای کلی: شرکت الف در برابر صنعت</h2>
+                    <p class="mb-6 text-gray-300 leading-relaxed">
+                        برای تحلیل نهایی، باید همه نسبت‌ها را کنار هم بگذاریم. در نمودار مقابل، وضعیت یک شرکت فرضی (ناحیه سبز) را با میانگین صنعت (خط چین) مقایسه می‌کنیم.
+                    </p>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full ml-2"></span>نقدینگی بالاتر از صنعت (امنیت بالا)</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full ml-2"></span>گردش دارایی ضعیف‌تر (نیاز به بهبود فروش)</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full ml-2"></span>نسبت P/E جذاب برای سرمایه‌گذاران</li>
+                    </ul>
+                </div>
+                <div class="chart-container bg-white/5 rounded-xl p-2 backdrop-blur-sm">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="text-center py-8 text-gray-500 text-sm">
+        <p>طراحی و تحلیل داده‌ها برای اهداف آموزشی</p>
+    </footer>
+
+    <script>
+        // --- Utility: Word Wrapping for Labels ---
+        function wrapLabel(str, maxChars) {
+            if (str.length <= maxChars) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + 1 + words[i].length <= maxChars) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- Utility: Common Tooltip Configuration ---
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            },
+            titleFont: {
+                family: 'Vazirmatn',
+                size: 14
+            },
+            bodyFont: {
+                family: 'Vazirmatn',
+                size: 13
+            },
+            rtl: true,
+            textDirection: 'rtl'
+        };
+
+        // --- Chart Defaults ---
+        Chart.defaults.font.family = 'Vazirmatn';
+        Chart.defaults.color = '#4b5563';
+        Chart.defaults.scale.grid.color = '#e5e7eb';
+
+        // --- 1. Liquidity Chart (Bar) ---
+        const liquidityCtx = document.getElementById('liquidityChart').getContext('2d');
+        new Chart(liquidityCtx, {
+            type: 'bar',
+            data: {
+                labels: [wrapLabel('نسبت جاری (Current Ratio)', 16), wrapLabel('نسبت آنی (Quick Ratio)', 16)],
+                datasets: [
+                    {
+                        label: 'شرکت سالم (ایده‌آل)',
+                        data: [2.5, 1.8],
+                        backgroundColor: '#10b981', // Emerald
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'شرکت پرریسک',
+                        data: [0.8, 0.4],
+                        backgroundColor: '#ef4444', // Red
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        rtl: true,
+                        labels: { font: { family: 'Vazirmatn' } }
+                    },
+                    tooltip: { ...commonTooltipConfig }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'نسبت (عدد)' }
+                    }
+                }
+            }
+        });
+
+        // --- 2. Profitability Chart (Line) ---
+        const profitCtx = document.getElementById('profitChart').getContext('2d');
+        new Chart(profitCtx, {
+            type: 'line',
+            data: {
+                labels: ['۱۴۰۰', '۱۴۰۱', '۱۴۰۲', '۱۴۰۳', '۱۴۰۴ (پیش‌بینی)'],
+                datasets: [
+                    {
+                        label: 'حاشیه سود خالص (%)',
+                        data: [12, 14, 13, 18, 22],
+                        borderColor: '#4f46e5', // Indigo
+                        backgroundColor: 'rgba(79, 70, 229, 0.2)',
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'بازده حقوق سهام (ROE)',
+                        data: [15, 18, 20, 25, 28],
+                        borderColor: '#f59e0b', // Amber
+                        backgroundColor: 'rgba(245, 158, 11, 0.0)',
+                        borderDash: [5, 5],
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: { ...commonTooltipConfig },
+                    legend: { rtl: true }
+                },
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                }
+            }
+        });
+
+        // --- 3. Solvency Chart (Doughnut) ---
+        const solvencyCtx = document.getElementById('solvencyChart').getContext('2d');
+        new Chart(solvencyCtx, {
+            type: 'doughnut',
+            data: {
+                labels: [wrapLabel('حقوق صاحبان سهام (Equity)', 16), wrapLabel('بدهی بلندمدت (Debt)', 16)],
+                datasets: [{
+                    data: [65, 35],
+                    backgroundColor: ['#0ea5e9', '#f97316'], // Sky Blue, Orange
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', rtl: true },
+                    tooltip: { ...commonTooltipConfig }
+                }
+            }
+        });
+
+        // --- 4. Activity Chart (Horizontal Bar) ---
+        const activityCtx = document.getElementById('activityChart').getContext('2d');
+        new Chart(activityCtx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapLabel('میانگین صنعت (رقبا)', 16),
+                    wrapLabel('شرکت نمونه ما', 16)
+                ],
+                datasets: [{
+                    label: 'دوره گردش موجودی کالا (روز)',
+                    data: [65, 42],
+                    backgroundColor: ['#9ca3af', '#8b5cf6'], // Gray, Purple
+                    borderRadius: 4,
+                    barThickness: 40
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { ...commonTooltipConfig }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'تعداد روز (کمتر = بهتر)' }
+                    }
+                }
+            }
+        });
+
+        // --- 5. Radar Chart (Overview) ---
+        const radarCtx = document.getElementById('radarChart').getContext('2d');
+        new Chart(radarCtx, {
+            type: 'radar',
+            data: {
+                labels: [
+                    'نقدینگی',
+                    'سودآوری',
+                    'کم‌ریسک بودن',
+                    'کارایی عملیاتی',
+                    'ارزش بازار'
+                ],
+                datasets: [{
+                    label: 'شرکت الف',
+                    data: [85, 70, 90, 60, 75],
+                    fill: true,
+                    backgroundColor: 'rgba(52, 211, 153, 0.5)', // Emerald transparent
+                    borderColor: '#34d399',
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#34d399'
+                }, {
+                    label: 'میانگین صنعت',
+                    data: [60, 65, 60, 75, 60],
+                    fill: true,
+                    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                    borderColor: '#9ca3af',
+                    pointBackgroundColor: '#9ca3af',
+                    borderDash: [5, 5]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(255, 255, 255, 0.2)' },
+                        grid: { color: 'rgba(255, 255, 255, 0.2)' },
+                        pointLabels: {
+                            color: '#e5e7eb',
+                            font: { size: 12, family: 'Vazirmatn' }
+                        },
+                        ticks: { display: false, backdropColor: 'transparent' }
+                    }
+                },
+                plugins: {
+                    legend: { 
+                        labels: { color: '#fff', font: { family: 'Vazirmatn' } },
+                        rtl: true
+                    },
+                    tooltip: { ...commonTooltipConfig }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
